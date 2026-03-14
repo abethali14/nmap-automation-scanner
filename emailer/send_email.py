@@ -6,12 +6,19 @@ import os
 logging.basicConfig(filename="logs/scan.log", level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(message)s")
 
-def send_report(sender, password, receiver, report_path):
+def send_report(sender, password, receiver, report_path, alert=False, new_devices=None):
+    if alert:
+        subject = "Network Alert: New Devices Detected"
+        content = f"New devices detected on network: {', '.join(new_devices)}"
+    else:
+        subject = "Automated NMAP Security Report"
+        content = "Please find attached security scan report."
+
     msg = EmailMessage()
-    msg['Subject'] = "Automated NMAP Security Report"
+    msg['Subject'] = subject
     msg['From'] = sender
     msg['To'] = receiver
-    msg.set_content("Please find attached security scan report.")
+    msg.set_content(content)
 
     with open(report_path, "rb") as f:
         content = f.read()

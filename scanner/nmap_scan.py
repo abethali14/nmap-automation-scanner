@@ -15,7 +15,9 @@ def run_scan(target, scan_type):
     logging.info(f"Starting scan on {target}")
 
     scanner = nmap.PortScanner()
-    scanner.scan(hosts=target, arguments=scan_type)
+    # Upgrade: Add vulnerability detection
+    arguments = scan_type + ' -sV --script vuln'
+    scanner.scan(hosts=target, arguments=arguments)
 
     filename = f"reports/scan_{datetime.date.today()}.xml"
 

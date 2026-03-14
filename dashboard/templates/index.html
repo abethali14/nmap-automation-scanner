@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nmap Scanner Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        .scan-result { border: 1px solid #ccc; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Network Security Scanner Dashboard</h1>
+    <h2>Latest Scan Results</h2>
+    {% if scan_data %}
+        <div class="scan-result">
+            <h3>Scanned Hosts</h3>
+            <ul>
+                {% for host, data in scan_data.items() %}
+                    <li>{{ host }}: {{ data }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <p>No scan data available. Run a scan first.</p>
+    {% endif %}
+</body>
+</html>

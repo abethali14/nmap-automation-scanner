@@ -1,26 +1,85 @@
-# Automated-NMAP-Security-Scanner
+# 🔐 Nmap Automation Scanner
 
-Step-by-step automated Nmap security scanner.
+A Python-based cybersecurity automation tool that scans a network using Nmap, generates security reports, and automatically sends them via email.
 
-Prerequisites
-- Install Nmap:
-  - Linux: `sudo apt install nmap`
-  - Windows: download from https://nmap.org and add to PATH
-- Python packages:
-  - `pip install -r requirements.txt`
+## 🚀 Features
 
-Running
-- Quick run:
+- Automated network scanning
+- Nmap integration
+- HTML report generation
+- Email notification system
+- Configurable scan targets
+- Logging system
+
+## 🛠 Technologies Used
+
+- Python
+- Nmap
+- SMTP Email
+- JSON Configuration
+- Git & GitHub
+
+## 📂 Project Structure
+
+```
+nmap-automation-scanner
+│
+├── main.py
+├── requirements.txt
+├── LICENSE
+│
+├── config/
+│ └── config.json
+│
+├── scanner/
+│ └── nmap_scan.py
+│
+├── reports/
+│ └── report_generator.py
+│
+├── emailer/
+│ └── send_email.py
+│
+├── scheduler/
+│ └── scheduler.py
+│
+├── monitor/
+│ └── change_detector.py
+│
+├── dashboard/
+│ ├── app.py
+│ └── templates/
+│     └── index.html
+│
+├── data/
+│
+└── logs/
+```
+
+## ⚙️ How to Run
+
+Install dependencies:
+
+```
+pip install -r requirements.txt
+```
+
+Run the scanner:
+
 ```
 python main.py
 ```
-- Scheduler:
-```
-python scheduler/scheduler.py
-```
 
-Config
-- See `config/config.json` to change target, scan args, and email settings.
+## 📊 Example Output
 
-Notes
-- Use an App Password for Gmail and ensure less-secure settings are not required.
+- Network scan results
+- Generated HTML report
+- Automatic email notification
+
+## 🔒 Use Case
+
+This tool helps automate security posture evaluation of networks and notify administrators about scan results.
+
+## � Demo
+
+![Project Demo](screenshot.png)
